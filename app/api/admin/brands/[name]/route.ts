@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 import { getBrandKey, normalizeBrandName } from '@/lib/brands'
 
+export const dynamic = "force-dynamic";
+
 function normalizedBrandSql(name: string) {
   return Prisma.sql`
     lower(regexp_replace(btrim("thuongHieu"), '[[:space:]]+', ' ', 'g')) = ${getBrandKey(name)}

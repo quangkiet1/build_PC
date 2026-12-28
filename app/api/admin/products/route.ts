@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 import { generateUniqueProductSlug, validateAdminProductPayload } from '@/lib/products'
 
+export const dynamic = "force-dynamic";
+
 async function ensureBrandExists(name?: string) {
   if (!name) return
 

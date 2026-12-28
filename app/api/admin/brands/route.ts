@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 import { aggregateProductBrands, getBrandKey, normalizeBrandName } from '@/lib/brands'
 
+export const dynamic = "force-dynamic";
+
 async function loadBrandSummaries() {
   const [registeredBrands, products] = await Promise.all([
     prisma.thuongHieu.findMany({ orderBy: { tenThuongHieu: 'asc' } }),

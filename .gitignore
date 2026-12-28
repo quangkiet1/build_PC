@@ -44,3 +44,6 @@ next-env.d.ts
 
 node_modules
 .next
+
+# local PostgreSQL development cluster
+/.local-postgres/
