@@ -20,5 +20,9 @@ export default async function BuilderPage() {
     .map(mapProductToBuilder)
     .filter((item): item is Product => item !== null)
 
-  return <PCBuilder products={builderProducts} />
+  return (
+    <>
+      <PCBuilder products={builderProducts} />
+    </>
+  )
 }

@@ -3,6 +3,8 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 
+export const dynamic = "force-dynamic";
+
 const VALID_ROLES = ['KHACH_HANG', 'QUAN_TRI_VIEN'] as const
 
 type UserRole = typeof VALID_ROLES[number]

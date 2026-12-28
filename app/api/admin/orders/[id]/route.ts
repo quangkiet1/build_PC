@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 import { awardOrderRewardPoints } from '@/lib/rewards'
 
+export const dynamic = "force-dynamic";
+
 const VALID_STATUSES = ['CHO_XAC_NHAN', 'DA_XAC_NHAN', 'DANG_GIAO', 'DA_GIAO', 'DA_HUY'] as const
 
 type OrderStatus = typeof VALID_STATUSES[number]

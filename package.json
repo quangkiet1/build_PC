@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build",
     "test": "vitest run",
     "prisma:push": "prisma db push",
     "prisma:migrate": "prisma migrate dev",
@@ -15,6 +18,7 @@
     "users:seed": "ts-node scripts/create-default-users.ts"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@gsap/react": "^2.1.2",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^5.22.0",
@@ -26,6 +30,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
+    "@types/nodemailer": "^8.0.0",
     "@types/three": "^0.184.1",
     "animejs": "^4.3.6",
     "bcryptjs": "^2.4.3",
@@ -38,6 +43,8 @@
     "lucide-react": "^1.7.0",
     "next": "16.2.2",
     "next-intl": "^4.9.1",
+    "nodemailer": "^8.0.7",
+    "openai": "^6.34.0",
     "pg": "^8.20.0",
     "prisma": "^5.22.0",
     "react": "19.2.4",
@@ -66,5 +73,8 @@
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
+  },
+  "allowScripts": {
+    "@swc/core@1.15.24": true
   }
 }

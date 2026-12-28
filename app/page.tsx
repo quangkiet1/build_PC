@@ -22,9 +22,11 @@ import { ProductCard } from '@/app/components/ProductCard'
 import { ProtectedLink } from '@/components/ProtectedLink'
 import { AnimatedSection } from '@/components/motion/AnimatedSection'
 import { getStorefrontData, normalizeCategoryName } from '@/lib/catalog'
-import { getTranslator } from '@/i18n/server'
+import { getI18nServer, getTranslator } from '@/i18n/server'
+import { formatCurrency } from '@/lib/format'
 import { InfiniteSlider } from '@/app/components/InfiniteSlider'
 import { Hero3DWrapper } from '@/app/components/webgl/Hero3DWrapper'
+import { getCategoryMessageKey } from '@/lib/category-i18n'
 
 const HERO_IMG = 'https://images.unsplash.com/photo-1621164071312-67bb68821b3f?auto=format&fit=crop&w=1400&q=75&fm=webp'
 const PC_IMG = 'https://images.unsplash.com/photo-1634003309303-442c7518f9e9?auto=format&fit=crop&w=1000&q=75&fm=webp'
@@ -45,6 +47,8 @@ const trustedBrands = ['Intel', 'AMD', 'ASUS', 'MSI', 'Gigabyte', 'Corsair', 'Sa
 export default async function HomePage() {
   const t = await getTranslator('home')
   const headerT = await getTranslator('header')
+  const categoryT = await getTranslator('categories')
+  const { locale } = await getI18nServer()
   const { categories, featuredProducts, latestProducts } = await getStorefrontData()
 
   const featured = featuredProducts.slice(0, 4)
@@ -68,14 +72,14 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#030304] text-white font-body selection:bg-[#F7931A] selection:text-white">
       {/* BACKGROUND ELEMENTS */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-40"></div>
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-radial-blur pointer-events-none"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-radial-blur pointer-events-none"></div>
+        <div className="absolute -top-1/4 -left-1/4 w-3/4 h-3/4 bg-radial-blur pointer-events-none"></div>
+        <div className="absolute -bottom-1/4 -right-1/4 w-3/4 h-3/4 bg-radial-blur pointer-events-none"></div>
       </div>
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-white/5 pb-8 pt-14 z-10 lg:min-h-[700px] lg:pb-10 lg:pt-16">
+      <section className="relative flex min-h-screen items-center overflow-hidden border-b border-white/5 pb-8 pt-24 z-10 lg:min-h-[700px] lg:pb-10 lg:pt-28">
         <Hero3DWrapper />
         <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(circle_at_72%_42%,rgba(247,147,26,0.18),transparent_34%),radial-gradient(circle_at_88%_18%,rgba(56,189,248,0.12),transparent_30%)]" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
@@ -87,9 +91,8 @@ export default async function HomePage() {
               </span>
               
               <h1 className="mt-6 text-5xl sm:text-6xl md:text-7xl font-heading font-bold leading-[1.1] tracking-tight">
-                {t('titleStart')}
-                <br />
-                <span className="bg-gradient-to-r from-[#F7931A] to-[#FFD600] bg-clip-text text-transparent">{t('titleAccent')}</span>
+                {t('titleStart')}{' '}
+                <span className="bg-gradient-to-r from-[#F7931A] to-[#FFD600] bg-clip-text text-transparent whitespace-nowrap">{t('titleAccent')}</span>
               </h1>
               
               <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted max-w-2xl">
@@ -123,50 +126,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="relative flex h-[320px] items-center justify-center overflow-hidden lg:h-[520px]" data-animate-item>
-              {/* Spinning Orbital Animation */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="h-[220px] w-[220px] rounded-full border border-[#F7931A]/20 animate-[spin_15s_linear_infinite] sm:h-[280px] sm:w-[280px]" />
-                <div className="absolute h-[300px] w-[300px] rounded-full border border-white/5 animate-[spin_20s_linear_infinite_reverse] sm:h-[380px] sm:w-[380px]" />
-                <div className="absolute h-[380px] w-[380px] rounded-full border border-white/5 animate-[spin_25s_linear_infinite] sm:h-[460px] sm:w-[460px]" />
-              </div>
-              
-              <div className="glass-panel rounded-2xl p-6 md:p-8 w-full max-w-md relative z-10 animate-float shadow-[0_0_50px_-10px_rgba(247,147,26,0.15)] hover:shadow-[0_0_50px_-5px_rgba(247,147,26,0.25)] transition-shadow duration-500">
-                <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
-                  <div>
-                    <p className="text-[10px] font-mono text-[#F7931A] uppercase tracking-widest">{t('builderPromoTitle')}</p>
-                    <h2 className="text-xl font-heading font-bold text-white mt-1">
-                      {t('builderPromoDescription')}
-                    </h2>
-                  </div>
-                  <div className="bg-[#EA580C]/20 border border-[#EA580C]/50 rounded-lg p-2 text-[#FFD600] shadow-[0_0_15px_rgba(234,88,12,0.4)]">
-                    <ShieldCheck className="h-6 w-6" />
-                  </div>
-                </div>
 
-                <div className="space-y-6">
-                  {builderSteps.map((item) => (
-                    <div key={item.step} className="flex gap-4 group">
-                      <span className="flex shrink-0 h-8 w-8 items-center justify-center rounded-lg bg-black/50 border border-white/10 font-mono text-xs font-bold text-[#F7931A] group-hover:border-[#F7931A]/50 transition-colors">
-                        {item.step}
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold text-white mb-1">{item.title}</p>
-                        <p className="text-xs text-muted leading-relaxed">{item.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <ProtectedLink
-                  href="/builder"
-                  className="mt-8 w-full inline-flex justify-center items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-6 py-3.5 font-medium text-white transition-all hover:bg-[#F7931A]/10 hover:border-[#F7931A]/30 hover:text-[#F7931A]"
-                >
-                  {t('openBuilder')}
-                  <ArrowRight className="h-4 w-4" />
-                </ProtectedLink>
-              </div>
-            </div>
           </AnimatedSection>
         </div>
       </section>
@@ -190,6 +150,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             {categories.map((category) => {
               const normalized = normalizeCategoryName(category.tenDanhMuc)
+              const categoryKey = getCategoryMessageKey(category.tenDanhMuc)
               const Icon = iconMap[normalized as keyof typeof iconMap] || Cpu
 
               return (
@@ -204,8 +165,10 @@ export default async function HomePage() {
                     <Icon className="h-6 w-6" strokeWidth={1.5} />
                   </div>
                   <div className="text-center relative z-10">
-                    <p className="text-sm font-semibold text-white">{category.tenDanhMuc}</p>
-                    <p className="text-xs font-mono text-muted mt-1">{t(`categorySubtitles.${normalized as keyof typeof iconMap}`)}</p>
+                    <p className="text-sm font-semibold text-white">{categoryKey ? categoryT(categoryKey) : category.tenDanhMuc}</p>
+                    <p className="text-xs font-mono text-muted mt-1">
+                      {normalized ? t(`categorySubtitles.${normalized}`) : t('categoryCount', { count: category._count.sanPhams })}
+                    </p>
                   </div>
                 </Link>
               )
@@ -252,9 +215,8 @@ export default async function HomePage() {
                 {t('builderBadge')}
               </span>
               <h2 className="mt-6 text-4xl md:text-5xl font-heading font-bold text-white leading-tight">
-                {t('builderHeadline')}
-                <br />
-                <span className="bg-gradient-to-r from-[#F7931A] to-[#FFD600] bg-clip-text text-transparent">{t('builderHeadlineAccent')}</span>
+                {t('builderHeadline')}{' '}
+                <span className="bg-gradient-to-r from-[#F7931A] to-[#FFD600] bg-clip-text text-transparent whitespace-nowrap">{t('builderHeadlineAccent')}</span>
               </h2>
               <p className="mt-6 text-lg text-muted max-w-xl">
                 {t('builderDescription')}
@@ -306,7 +268,7 @@ export default async function HomePage() {
                     {t('mockupStatus')}
                   </span>
                 </div>
-                <p className="text-3xl font-heading font-bold text-white mb-4">25.480.000 VND</p>
+                <p className="text-3xl font-heading font-bold text-white mb-4">{formatCurrency(25_480_000, locale)}</p>
                 <div className="flex flex-wrap gap-2">
                   {['CPU', 'GPU', 'RAM', 'MB', 'SSD', 'PSU'].map((item) => (
                     <span key={item} className="rounded bg-black/50 border border-white/10 px-2 py-1 text-[10px] font-mono text-white">

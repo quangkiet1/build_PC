@@ -3,6 +3,8 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { authorizeRoles } from '@/lib/auth'
 
+export const dynamic = "force-dynamic";
+
 interface PromotionBody {
   tenKhuyenMai: string
   moTa?: string
