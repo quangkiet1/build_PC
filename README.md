@@ -191,6 +191,19 @@ Quản trị viên có thể:
 | Mã của tôi | `/account/codes` |
 | Quản trị | `/admin` |
 
+## Cập nhật database trên Vercel
+
+Xem [kiểm tra database và hướng dẫn migration](docs/database-audit.md).
+Sau khi cấu hình `DATABASE_URL` đúng môi trường:
+
+```bash
+npm run prisma:status
+npm run prisma:deploy
+npm run prisma:seed:catalog
+```
+
+Lệnh seed catalog chỉ thêm dữ liệu còn thiếu. Không dùng seed demo có lệnh xóa dữ liệu trên database đang hoạt động.
+
 ## Lệnh thường dùng
 
 ```bash
