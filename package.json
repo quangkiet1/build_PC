@@ -13,6 +13,9 @@
     "test": "vitest run",
     "prisma:push": "prisma db push",
     "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:status": "prisma migrate status",
+    "prisma:seed:catalog": "node scripts/seed-catalog.cjs",
     "prisma:seed": "prisma db seed",
     "prisma:studio": "prisma studio",
     "users:seed": "ts-node scripts/create-default-users.ts"
